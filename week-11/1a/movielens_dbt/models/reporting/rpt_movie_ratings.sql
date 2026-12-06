@@ -9,3 +9,9 @@ LEFT JOIN {{ ref('stg_ratings') }} AS r
 GROUP BY
     m.movie_id,
     m.title
+ORDER BY
+    rating_count DESC,
+    average_rating DESC,
+    movie_title,
+    m.movie_id
+LIMIT 10

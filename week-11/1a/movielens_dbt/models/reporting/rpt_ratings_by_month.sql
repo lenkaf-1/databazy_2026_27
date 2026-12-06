@@ -5,3 +5,5 @@ SELECT
 FROM {{ ref('stg_ratings') }}
 GROUP BY
     DATE_TRUNC('month', rated_at)::DATE
+ORDER BY
+    rating_month
