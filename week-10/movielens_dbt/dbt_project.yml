@@ -1,5 +1,6 @@
 name: movielens_dbt
 version: "1.0.0"
+config-version: 2
 profile: movielens_dbt
 
 model-paths: ["models"]
@@ -13,7 +14,7 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
-vars: # pomocna premenna pre bronze schemu
+vars:
   bronze_schema: bronze
 
 models:
