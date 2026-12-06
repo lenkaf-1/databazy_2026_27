@@ -1,0 +1,38 @@
+NORTHWIND - REPORTY
+
+1. MESACNY VYKON OBJEDNAVOK
+Graf: graf1.png
+
+SQL dotaz:
+SELECT month_start, order_count, quantity_sold, estimated_revenue
+FROM dbt_reporting.rpt_monthly_order_performance
+ORDER BY month_start;
+
+Popis:
+Najvyssie odhadovane trzby boli v januari 1997: 83,400.47.
+Februar mal najnizsie trzby: 19,978.91. Ide o odhad podla sucasnych cien.
+
+2. TRZBY PODLA KATEGORIE
+Graf: graf2.png
+
+SQL dotaz:
+SELECT category_name, orders_count, units_sold, estimated_revenue
+FROM dbt_reporting.rpt_sales_by_category
+ORDER BY estimated_revenue DESC;
+
+Popis:
+Beverages maju najvyssie odhadovane trzby: 99,464.50.
+Dairy Products su druhe s hodnotou 69,921.00.
+
+3. TOP 10 ZAKAZNIKOV
+Graf: graf3.png
+
+SQL dotaz:
+SELECT customer_name, country_name, orders_count, estimated_revenue
+FROM dbt_reporting.rpt_top_customers
+ORDER BY estimated_revenue DESC
+LIMIT 10;
+
+Popis:
+Ernst Handel je prvy s odhadovanymi trzbami 35,631.21 z 10 objednavok.
+Sumy su odhadnute podla sucasnych cien produktov.
