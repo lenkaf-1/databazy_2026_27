@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: dim_movie
+    columns:
+      - name: movie_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: movie_id
+        data_tests:
+          - unique
+          - not_null
+      - name: title
+        data_tests:
+          - not_null
+
+  - name: dim_date
+    columns:
+      - name: date_id
+        data_tests:
+          - unique
+          - not_null
+      - name: rated_at
+        data_tests:
+          - not_null
+
+  - name: dim_time
+    columns:
+      - name: time_id
+        data_tests:
+          - unique
+          - not_null
+      - name: rated_time
+        data_tests:
+          - not_null
+
+  - name: fact_rating
+    columns:
+      - name: rating_id
+        data_tests:
+          - unique
+          - not_null
+      - name: user_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_user')
+                field: user_sk
+      - name: movie_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_movie')
+                field: movie_sk
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: time_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_id
+      - name: rating
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
