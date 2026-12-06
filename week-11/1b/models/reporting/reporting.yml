@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: rpt_rating_distribution
+    columns:
+      - name: rating
+        data_tests:
+          - unique
+          - not_null
+      - name: rating_count
+        data_tests:
+          - not_null
+      - name: percentage
+        data_tests:
+          - not_null
+
+  - name: rpt_ratings_by_year
+    columns:
+      - name: year
+        data_tests:
+          - unique
+          - not_null
+      - name: rating_count
+        data_tests:
+          - not_null
+
+  - name: rpt_top_books
+    columns:
+      - name: book_rank
+        data_tests:
+          - unique
+          - not_null
+      - name: isbn
+        data_tests:
+          - unique
+          - not_null

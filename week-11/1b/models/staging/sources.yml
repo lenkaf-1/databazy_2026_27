@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: amazonbooks_bronze
+    schema: bronze_amazonbooks
+    tables:
+      - name: books
+      - name: users
+      - name: ratings
+      - name: occupations
+      - name: education_levels

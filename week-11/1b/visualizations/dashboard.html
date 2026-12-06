@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AmazonBooks rating dashboard</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        background: #f1f5f9;
+        color: #12304a;
+        font-family: Arial, sans-serif;
+      }
+      header {
+        margin: 0 auto 12px;
+        max-width: 1544px;
+        padding: 12px 20px;
+        border-radius: 12px;
+        background: #ffffff;
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 24px;
+      }
+      p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        max-width: 1544px;
+        margin: 0 auto;
+      }
+      figure {
+        margin: 0;
+        overflow: hidden;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 2px 8px #0f172a18;
+      }
+      figure.wide {
+        grid-column: 1 / -1;
+        width: 78%;
+        justify-self: center;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      @media (max-width: 900px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        figure.wide {
+          grid-column: auto;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>AmazonBooks rating dashboard</h1>
+      <p>10,000 ratings | 2020-2022 | Aggregated from dbt reporting models</p>
+    </header>
+    <main>
+      <figure>
+        <img
+          src="ratings_by_year.svg"
+          alt="Ratings and average score by year"
+        />
+      </figure>
+      <figure>
+        <img
+          src="rating_distribution.svg"
+          alt="Distribution of ratings from one to five"
+        />
+      </figure>
+      <figure class="wide">
+        <img
+          src="top_rated_books.svg"
+          alt="Ten most-rated books and their average ratings"
+        />
+      </figure>
+    </main>
+  </body>
+</html>
