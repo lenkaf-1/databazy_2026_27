@@ -1,4 +1,4 @@
 SELECT 
-    trim(id)::INT AS age_group_id,
-    trim(name) as age_group_name
+    trim(id)::INT AS occupation_id,
+    trim(name) as occupation_name
 from {{source('bronze','occupations')}}
